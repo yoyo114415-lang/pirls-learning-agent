@@ -15,8 +15,8 @@
  */
 
 const CONFIG = {
-  DEFAULT_MODEL: 'gemini-2.5-flash',
-  FALLBACK_MODEL: 'gemini-2.0-flash',
+  DEFAULT_MODEL: 'gemini-3.8-flash',
+  FALLBACK_MODELS: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'],
   MAX_QUESTION_LEN: 300,
   MAX_OPTION_LEN: 120,
   MAX_MESSAGE_LEN: 300,
@@ -367,15 +367,24 @@ function buildGeminiContents_(mode, numberedArticle, questionSummary, history, u
 }
 
 /**
- * 呼叫 Gemini generateContent API（含 fallback 與 JSON 解析防護）
+ * 呼叫 Gemini generateContent API（含多模型 fallback 與動態探索最新可用模型）
  */
 function callGeminiWithFallback_(apiKey, primaryModel, systemInstruction, contents, mode) {
-  const modelsToTry = [primaryModel];
-  if (primaryModel !== CONFIG.FALLBACK_MODEL) {
-    modelsToTry.push(CONFIG.FALLBACK_MODEL);
-  }
+  const seen = {};
+  const modelsToTry = [];
+  const addCandidate = (m) => {
+    const clean = String(m || '').replace(/^models\//, '').trim();
+    if (clean && !seen[clean]) {
+      seen[clean] = true;
+      modelsToTry.push(clean);
+    }
+  };
+
+  addCandidate(primaryModel);
+  (CONFIG.FALLBACK_MODELS || []).forEach(addCandidate);
 
   let lastError = '未知錯誤';
+  let discovered = false;
 
   for (let i = 0; i < modelsToTry.length; i++) {
     const model = modelsToTry[i];
@@ -389,7 +398,7 @@ function callGeminiWithFallback_(apiKey, primaryModel, systemInstruction, conten
       contents: contents,
       generationConfig: {
         temperature: mode === 'answer' ? 0.25 : 0.6,
-        maxOutputTokens: 1024,
+        maxOutputTokens: 2048,
         responseMimeType: 'application/json'
       }
     };
@@ -423,11 +432,14 @@ function callGeminiWithFallback_(apiKey, primaryModel, systemInstruction, conten
         continue;
       }
 
-      // 404 / 429 / 503 時嘗試 fallback
+      // 404 / 429 / 503 時嘗試 fallback，若候選都用盡則動態查詢可用模型
       lastError = 'Gemini API HTTP ' + code + '：' + extractApiErrorMessage_(rawText);
       if (code === 400 || code === 401 || code === 403) {
-        // 金鑰無效或請求錯誤，不重試
         break;
+      }
+      if (i === modelsToTry.length - 1 && !discovered) {
+        discovered = true;
+        discoverAvailableFlashModels_(apiKey).forEach(addCandidate);
       }
     } catch (fetchErr) {
       lastError = '連線 Gemini API 失敗：' + String(fetchErr && fetchErr.message ? fetchErr.message : fetchErr);
@@ -435,6 +447,45 @@ function callGeminiWithFallback_(apiKey, primaryModel, systemInstruction, conten
   }
 
   return { ok: false, error: lastError };
+}
+
+/**
+ * 動態查詢此 API Key 支援 generateContent 之最新可用 Gemini 模型（優先 flash）
+ */
+function discoverAvailableFlashModels_(apiKey) {
+  try {
+    const resp = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=50', {
+      method: 'get',
+      headers: { 'x-goog-api-key': apiKey },
+      muteHttpExceptions: true
+    });
+    if (resp.getResponseCode() !== 200) return [];
+    const data = JSON.parse(resp.getContentText());
+    const models = (data && data.models) || [];
+    const usable = models
+      .filter(m =>
+        m && m.name &&
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.indexOf('generateContent') !== -1 &&
+        /^models\/gemini-/i.test(m.name) &&
+        !/(embedding|imagen|veo|tts|audio|live|robotics|computer-use)/i.test(m.name)
+      )
+      .map(m => m.name.replace(/^models\//, ''));
+
+    // 優先排序：含 flash 且非 lite -> 其他 flash -> 其餘 gemini
+    usable.sort((a, b) => {
+      const score = (name) => {
+        if (/flash/i.test(name) && !/lite|8b/i.test(name)) return 3;
+        if (/flash/i.test(name)) return 2;
+        return 1;
+      };
+      const diff = score(b) - score(a);
+      return diff !== 0 ? diff : b.localeCompare(a);
+    });
+    return usable.slice(0, 4);
+  } catch (e) {
+    return [];
+  }
 }
 
 /**
