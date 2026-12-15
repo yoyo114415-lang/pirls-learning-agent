@@ -1,0 +1,26 @@
+# 環境變數與金鑰憑證（嚴禁提交至 Git）
+.env
+.env.local
+.env.*.local
+*.env
+*.pem
+*.key
+*credentials*.json
+*serviceAccountKey*.json
+secrets.json
+
+# GAS clasp 本機專案綁定檔（含 Script ID）
+.clasp.json
+gas/.clasp.json
+
+# 本機前端設定（若手動建立個人設定檔）
+config.local.js
+
+# 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+dist/
+.vercel/
+.netlify/

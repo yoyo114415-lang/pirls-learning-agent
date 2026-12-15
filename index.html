@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIRLS 閱讀出題學習代理人｜答題・蘇格拉底引導</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">閱</div>
+        <div>
+          <h1 class="brand-title">PIRLS 閱讀出題學習代理人</h1>
+          <p class="brand-sub">國小高年級・直接提取訊息層次｜「答題—蘇格拉底引導」雙模式</p>
+        </div>
+      </div>
+
+      <!-- 文體與文章切換 -->
+      <nav class="article-switcher" aria-label="選擇閱讀文章">
+        <button type="button" class="article-pill active" data-article="white_clad_youth">
+          <span class="genre-badge">故事體</span>
+          <span>白衣少年</span>
+        </button>
+        <button type="button" class="article-pill" data-article="rock_climbing">
+          <span class="genre-badge">說明文</span>
+          <span>攀岩好身手</span>
+        </button>
+      </nav>
+
+      <!-- GAS 連線狀態與設定 -->
+      <div class="topbar-actions">
+        <button type="button" id="openSettingsBtn" class="status-chip demo" title="設定 GAS 後端網址或切換展示模式">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">展示預覽模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 雙欄主工作區 -->
+  <main class="workspace">
+    <!-- 左欄：閱讀文本區 -->
+    <section class="panel reader-panel" aria-label="閱讀文章區">
+      <div class="reader-header">
+        <div class="reader-meta-row">
+          <div class="meta-tags">
+            <span id="articleGenreTag" class="tag tag-story">故事體</span>
+            <span id="articleSubTag" class="tag tag-muted">武俠懸疑故事</span>
+            <span id="articleReadTime" class="tag tag-muted">約 4 分鐘</span>
+          </div>
+          <div class="font-controls" aria-label="調整文章字體大小">
+            <button type="button" id="fontDecBtn" class="icon-btn" title="縮小字體">A-</button>
+            <button type="button" id="fontResetBtn" class="icon-btn" title="標準字體">標準</button>
+            <button type="button" id="fontIncBtn" class="icon-btn" title="放大字體">A+</button>
+          </div>
+        </div>
+        <h2 id="articleTitle" class="article-title">白衣少年</h2>
+        <p id="articleCredit" class="article-credit"></p>
+      </div>
+
+      <!-- PIRLS 層次一「提取訊息」小秘笈 -->
+      <details class="pirls-guide-box">
+        <summary>
+          <span>📖 什麼是 PIRLS「提取訊息」出題小秘笈？</span>
+          <span>點此展開 ▾</span>
+        </summary>
+        <div class="pirls-guide-content">
+          <p style="margin: 4px 0 6px;">「提取訊息」的題目，答案就<strong>直接藏在文章的字裡行間</strong>，不需要自己猜測或查課外資料，用螢光筆就能把線索畫出來！</p>
+          <ul>
+            <li><strong>人、事、時、地、物</strong>：主角做了什麼事？事件發生在哪裡？</li>
+            <li><strong>明確說法或理由</strong>：人物說了什麼話？文章直接寫出的原因是什麼？</li>
+            <li><strong>步驟或細節</strong>：裝備有什麼用途？穿戴順序或三道菜名是什麼？</li>
+            <li><strong>小心避開</strong>：「你覺得他對不對？」屬於個人心得，不是訊息提取喔！</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 正文段落列表 -->
+      <div class="reader-body" id="readerBody">
+        <div id="articleBody" class="article-body"></div>
+      </div>
+
+      <!-- 高亮線索清除列 -->
+      <div id="clearHighlightBar" class="clear-highlight-bar">
+        <span id="highlightInfoText">已為你標記文本線索段落</span>
+        <button type="button" id="clearHighlightBtn" class="icon-btn">清除標記</button>
+      </div>
+    </section>
+
+    <!-- 右欄：學生命題與 AI 學習代理人互動台 -->
+    <section class="panel studio-panel" aria-label="出題與學習代理人互動區">
+      <!-- 任務頁籤：各出一道問答題及選擇題 -->
+      <div class="task-tabs" role="tablist" aria-label="出題任務切換">
+        <button type="button" role="tab" aria-selected="true" class="task-tab active" data-qtype="short_answer" id="tabShortAnswer">
+          <span class="tab-check" aria-hidden="true">✓</span>
+          <span>任務 1：出問答題</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="task-tab" data-qtype="multiple_choice" id="tabMultipleChoice">
+          <span class="tab-check" aria-hidden="true">✓</span>
+          <span>任務 2：出選擇題</span>
+        </button>
+      </div>
+
+      <!-- 學生命題編輯區 -->
+      <div class="editor-section">
+        <div class="section-top">
+          <h3 id="editorHeading" class="section-heading">✏️ 設計一道「PIRLS 訊息提取」問答題</h3>
+          <div class="sample-btns">
+            <button type="button" id="loadGoodSampleBtn" class="chip-btn" title="填入一道符合訊息提取的示範題">載入示範題</button>
+            <button type="button" id="loadDraftSampleBtn" class="chip-btn warn-sample" title="填入一道需要修改的題目，測試蘇格拉底引導">載入待修改練習題</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="questionInput">
+            <span>你的題目（題幹）</span>
+            <span class="field-hint" id="qCharCount">0 / 300 字</span>
+          </label>
+          <textarea
+            id="questionInput"
+            class="textarea-input"
+            maxlength="300"
+            placeholder="請閱讀左側文章後，出一道能直接從文章找到明確答案的題目……"
+          ></textarea>
+        </div>
+
+        <!-- 問答題專用：參考答案（選填） -->
+        <div id="shortAnswerFields" class="field-group">
+          <label class="field-label" for="shortRefInput">
+            <span>你心中的參考答案（選填）</span>
+            <span class="field-hint">答題模式不會偷看，僅供引導模式參考</span>
+          </label>
+          <input
+            type="text"
+            id="shortRefInput"
+            class="text-input"
+            maxlength="180"
+            placeholder="例如：石花拌豆腐、雪菜百頁卷、小黃瓜涼粉"
+          >
+        </div>
+
+        <!-- 選擇題專用：A~D 選項與設定正解 -->
+        <div id="multipleChoiceFields" class="field-group" hidden>
+          <div class="field-label">
+            <span>四個選項（A～D）</span>
+            <span class="field-hint">建議 1 個明確正解 ＋ 3 個合理干擾選項</span>
+          </div>
+          <div class="options-grid">
+            <div class="option-item">
+              <span class="option-letter">A</span>
+              <input type="text" id="optA" class="text-input" maxlength="120" placeholder="選項 A 內容">
+            </div>
+            <div class="option-item">
+              <span class="option-letter">B</span>
+              <input type="text" id="optB" class="text-input" maxlength="120" placeholder="選項 B 內容">
+            </div>
+            <div class="option-item">
+              <span class="option-letter">C</span>
+              <input type="text" id="optC" class="text-input" maxlength="120" placeholder="選項 C 內容">
+            </div>
+            <div class="option-item">
+              <span class="option-letter">D</span>
+              <input type="text" id="optD" class="text-input" maxlength="120" placeholder="選項 D 內容">
+            </div>
+          </div>
+          <div class="mc-ref-row">
+            <label class="field-label" for="mcCorrectSelect" style="margin: 0;">你設定的正解（選填）：</label>
+            <select id="mcCorrectSelect" class="select-input">
+              <option value="">尚未選擇</option>
+              <option value="A">選項 A</option>
+              <option value="B">選項 B</option>
+              <option value="C">選項 C</option>
+              <option value="D">選項 D</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 學習代理人雙模式互動區 -->
+      <div class="agent-section">
+        <div class="mode-selector" role="radiogroup" aria-label="選擇學習代理人模式">
+          <button type="button" class="mode-card active" data-mode="answer" id="modeAnswerBtn" aria-pressed="true">
+            <div class="mode-card-head">
+              <span>🔍 模式 1：答題模式（小墨）</span>
+            </div>
+            <div class="mode-card-desc">由 AI 學伴嘗試作答，並標出段落與原句，說明「為何如此回答的文本線索」。</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="guide" id="modeGuideBtn" aria-pressed="false">
+            <div class="mode-card-head">
+              <span>💡 模式 2：引導模式（小智燈）</span>
+            </div>
+            <div class="mode-card-desc">不直接給答案或代改題目，透過蘇格拉底式反問，引導你自己修出好題目。</div>
+          </button>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="runAgentBtn" class="primary-btn answer-theme">
+            <span>🔍 請小墨回答並說明文本線索</span>
+          </button>
+          <button type="button" id="resetThreadBtn" class="secondary-btn" title="清除目前題型的對話紀錄">重設對話</button>
+        </div>
+
+        <!-- 回饋呈現舞台 -->
+        <div id="responseStage" class="response-stage" aria-live="polite"></div>
+
+        <!-- 引導模式專用：多輪蘇格拉底對話追問列 -->
+        <div id="followupBox" class="followup-box">
+          <div class="followup-row">
+            <input
+              type="text"
+              id="followupInput"
+              class="text-input"
+              maxlength="300"
+              placeholder="回覆小智燈的想法，或修改上方題目後點「我改好了」……"
+            >
+            <button type="button" id="sendFollowupBtn" class="secondary-btn">送出回覆</button>
+          </div>
+          <div class="sample-btns">
+            <button type="button" id="quickRevisedBtn" class="chip-btn warn-sample">✨ 我修改好上方題目了，請再幫我看看！</button>
+            <button type="button" id="quickSwitchAnswerBtn" class="chip-btn">🔍 切換到答題模式考考小墨</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部：去識別化學習紀錄儲存與匯出 -->
+      <footer class="footer-bar">
+        <div class="student-code-group">
+          <label for="studentCodeInput">班級座號代號</label>
+          <input
+            type="text"
+            id="studentCodeInput"
+            class="text-input"
+            maxlength="20"
+            placeholder="例如 50101"
+            title="校園去識別化防護：請填班級座號代號，勿輸入真實姓名"
+          >
+        </div>
+        <div class="footer-actions">
+          <button type="button" id="exportMdBtn" class="secondary-btn">📥 下載學習單 (.md)</button>
+          <button type="button" id="saveCloudBtn" class="secondary-btn">☁️ 儲存成果至試算表</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- GAS 後端連線設定 Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle" class="modal-title">⚙️ GAS 後端連線與運作模式設定</h3>
+        <button type="button" id="closeSettingsBtn" class="icon-btn" aria-label="關閉設定">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="security-callout">
+          <strong>🔒 資安架構說明：</strong>本前端網頁部署於 GitHub Pages，<strong>完全不存放 Gemini API Key</strong>。所有 AI 推論皆由你部署的 Google Apps Script（GAS）後端代理，透過 <code>PropertiesService</code> 安全呼叫 Gemini API。
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>展示預覽模式（免 GAS 離線體驗）</strong>
+            <div style="font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px;">尚未部署 GAS 前，可開啟此模式搶先測試「答題高亮線索」與「蘇格拉底引導」互動流程。</div>
+          </div>
+          <input type="checkbox" id="demoModeCheckbox" checked style="width: 20px; height: 20px; accent-color: var(--guide-main); cursor: pointer;">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="gasUrlInput">
+            <span>GAS Web App 部署網址</span>
+            <span class="field-hint">以 https://script.google.com/macros/s/ 開頭</span>
+          </label>
+          <input
+            type="url"
+            id="gasUrlInput"
+            class="text-input"
+            placeholder="https://script.google.com/macros/s/....../exec"
+          >
+        </div>
+
+        <div id="pingResultBox" style="display: none; font-size: 0.84rem; padding: 10px 12px; border-radius: 8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="testGasBtn" class="secondary-btn">測試連線</button>
+        <button type="button" id="saveSettingsBtn" class="primary-btn answer-theme" style="flex: 0; min-width: 110px; padding: 10px 16px;">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./articles.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
