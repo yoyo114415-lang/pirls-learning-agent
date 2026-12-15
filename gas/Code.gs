@@ -15,8 +15,8 @@
  */
 
 const CONFIG = {
-  DEFAULT_MODEL: 'gemini-3.8-flash',
-  FALLBACK_MODELS: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'],
+  DEFAULT_MODEL: 'gemini-3.5-flash',
+  FALLBACK_MODELS: ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash'],
   MAX_QUESTION_LEN: 300,
   MAX_OPTION_LEN: 120,
   MAX_MESSAGE_LEN: 300,
