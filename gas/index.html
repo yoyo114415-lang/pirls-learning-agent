@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>?????</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  font: 16px/1.6 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color: #20352c;
+  background: #f4f7f5;
+  --green: #237556;
+  --line: #dce6df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+header strong {
+  font-size: 21px;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  border: 1px solid #c9d9ce;
+  background: #fff;
+  color: var(--green);
+}
+
+.link {
+  background: none;
+  color: var(--green);
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 650;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+input, select, textarea {
+  border: 1px solid #cbd8ce;
+  border-radius: 8px;
+  background: #fff;
+  color: #20352c;
+  width: 100%;
+  padding: 11px 12px;
+  min-height: 44px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #a4d2b8;
+  border-color: var(--green);
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--green);
+}
+
+.wide {
+  width: 100%;
+}
+
+.entry {
+  max-width: 390px;
+  margin: 40px auto;
+}
+
+.entry h1 {
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.teacherGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.article {
+  white-space: pre-wrap;
+  font-size: 18px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 15px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #65796b;
+}
+
+.message {
+  margin: 10px 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ffefeb;
+  color: #9e2e22;
+  white-space: pre-wrap;
+}
+
+.ok {
+  background: #e8f5eb;
+  color: #246244;
+}
+
+.feedback {
+  margin-top: 18px;
+}
+
+.response {
+  padding: 18px;
+  border: 1px solid #d4e4d8;
+  border-radius: 10px;
+  background: #f0f7f2;
+  overflow-wrap: anywhere;
+}
+
+.response.guide {
+  background: #fff9ed;
+  border-color: #eedeb9;
+}
+
+.response p {
+  white-space: pre-wrap;
+  margin: 0 0 14px;
+  line-height: 1.75;
+}
+
+.check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.presetRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.presetBtn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--green);
+  font-weight: 650;
+}
+
+.history details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.history summary {
+  cursor: pointer;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.history p {
+  white-space: pre-wrap;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 16px;
+  }
+  header {
+    padding: 12px 16px;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .grid, .teacherGrid {
+    grid-template-columns: 1fr;
+  }
+  .article {
+    max-height: none;
+  }
+  .entry {
+    margin: 24px auto;
+  }
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+<header>
+    <strong>學習代理人</strong>
+    <button id="modeButton" class="link" type="button">教師端</button>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="alert" hidden></div>
+
+    <!-- 學生端：進入任務（班級＋座號，校園去識別化） -->
+    <section id="studentEntry" class="panel entry">
+      <h1>開始任務</h1>
+      <form id="entryForm">
+        <label>
+          班級
+          <input id="classroom" placeholder="例如 501" required autocomplete="off">
+        </label>
+        <label>
+          座號
+          <input id="seat" type="number" min="1" max="99" required inputmode="numeric">
+        </label>
+        <button id="start" class="wide" type="submit" disabled>進入任務</button>
+      </form>
+      <div id="taskStatus" class="hint" style="margin-top: 10px; text-align: center;">載入中…</div>
+    </section>
+
+    <!-- 學生端：閱讀文本、出題與 AI 試答引導 -->
+    <section id="studentWork" hidden>
+      <div class="bar">
+        <strong id="identity"></strong>
+        <button class="link" id="exit" type="button">離開任務</button>
+      </div>
+
+      <div class="grid">
+        <article class="panel">
+          <h2 id="textTitle"></h2>
+          <div class="article" id="article"></div>
+        </article>
+
+        <section class="panel" id="questionPanel">
+          <h2>我的題目</h2>
+          <form id="reviewForm">
+            <div class="two">
+              <label>
+                題型
+                <select id="type">
+                  <option>問答題</option>
+                  <option>單選題</option>
+                  <option>複選題</option>
+                </select>
+              </label>
+              <label>
+                閱讀層次
+                <select id="level">
+                  <option>直接提取訊息</option>
+                  <option>不限</option>
+                  <option>直接推論</option>
+                  <option>詮釋整合</option>
+                  <option>比較評估</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              題目
+              <textarea id="question" rows="3" maxlength="1200" required></textarea>
+            </label>
+
+            <label id="choiceLabel" hidden>
+              選項（每行一個）
+              <textarea id="choices" rows="4" maxlength="1600" placeholder="A. ...&#10;B. ...&#10;C. ...&#10;D. ..."></textarea>
+            </label>
+
+            <label>
+              預期答案
+              <textarea id="expected" rows="3" maxlength="1000" required></textarea>
+            </label>
+
+            <button id="send" class="wide" type="submit">請 AI 試答及引導</button>
+            <div id="remaining" class="hint" style="margin-top: 8px;"></div>
+          </form>
+        </section>
+      </div>
+
+      <!-- 下方並排雙回饋卡：左卡 AI 試答／右卡 蘇格拉底引導 -->
+      <section id="feedback" class="panel feedback" hidden>
+        <h2>AI 試答與引導</h2>
+        <div class="grid">
+          <article class="response">
+            <h3>AI 試答</h3>
+            <p id="rAnswer"></p>
+            <h3>文本線索</h3>
+            <p id="rEvidence"></p>
+            <h3>一致性檢核</h3>
+            <p id="rVerdict"></p>
+          </article>
+
+          <article class="response guide">
+            <h3>優點</h3>
+            <p id="rStrengths"></p>
+            <h3>修改建議</h3>
+            <p id="rGuidance"></p>
+            <button class="secondary" id="revise" type="button">修改題目</button>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- 教師端：密碼驗證進入後台 -->
+    <section id="teacherLogin" class="panel entry" hidden>
+      <h1>教師設定</h1>
+      <form id="teacherLoginForm">
+        <label>
+          教師管理密碼
+          <input id="teacherPassInput" type="password" placeholder="輸入 GAS 指令碼屬性 TEACHER_PASSCODE" required autocomplete="off">
+        </label>
+        <button class="wide" id="login" type="submit">進入教師端</button>
+      </form>
+      <p class="hint" style="margin-top: 12px; margin-bottom: 0;">
+        為保護設定安全，請先於 GAS「專案設定 → 指令碼屬性」新增 <code>TEACHER_PASSCODE</code> 作為管理密碼。
+      </p>
+    </section>
+
+    <!-- 教師端：任務設定與出題紀錄 -->
+    <section id="teacherWork" hidden>
+      <div class="bar">
+        <h1 style="margin: 0;">教師設定</h1>
+        <button id="logout" class="secondary" type="button">返回學生端</button>
+      </div>
+
+      <div class="actions" style="margin-bottom: 16px;">
+        <button id="configTab" class="secondary" type="button">任務設定</button>
+        <button id="historyTab" class="secondary" type="button">出題紀錄</button>
+        <a id="sheetLink" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 試算表</a>
+      </div>
+
+      <div id="configView" class="teacherGrid">
+        <div class="stack">
+          <section class="panel">
+            <h2>閱讀文本</h2>
+            <div class="presetRow">
+              <button type="button" id="presetStoryBtn" class="secondary presetBtn">套用〈白衣少年〉故事體</button>
+              <button type="button" id="presetInfoBtn" class="secondary presetBtn">套用〈攀岩好身手〉說明文</button>
+            </div>
+            <label>
+              任務名稱
+              <input id="title" maxlength="120">
+            </label>
+            <label>
+              指定文本
+              <textarea id="text" rows="10" maxlength="16000"></textarea>
+            </label>
+          </section>
+
+          <section class="panel">
+            <h2>AI 提示詞</h2>
+            <label>
+              同儕答題
+              <textarea id="trialPrompt" rows="5" maxlength="5000"></textarea>
+            </label>
+            <label>
+              教師引導
+              <textarea id="guidePrompt" rows="6" maxlength="5000"></textarea>
+            </label>
+            <label>
+              其他條件
+              <textarea id="otherPrompt" rows="4" maxlength="5000" placeholder="選填，例如：使用繁體中文、回覆簡潔、符合學生年齡"></textarea>
+            </label>
+            <p class="hint" style="margin: 0;">其他條件同時適用於同儕答題與教師引導。</p>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel">
+            <h2>Google Gemini API</h2>
+            <div id="keyStatus" class="hint" style="margin-bottom: 10px;"></div>
+            <label>
+              Gemini API Key
+              <input id="apiKey" type="password" placeholder="貼上 Gemini API Key" autocomplete="off">
+            </label>
+            <p class="hint" style="margin-top: -6px;">
+              <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">取得 Gemini API Key</a>
+            </p>
+            <label class="check">
+              <input id="clearKey" type="checkbox">
+              清除已儲存金鑰
+            </label>
+            <label>
+              Gemini 模型
+              <input id="model" placeholder="gemini-3.5-flash-lite">
+            </label>
+          </section>
+
+          <section class="panel">
+            <h2>開放設定</h2>
+            <label>
+              開放班級（逗號分隔）
+              <input id="classes" placeholder="例如 501,502,503">
+            </label>
+            <div class="two">
+              <label>
+                最大座號
+                <input id="maxSeat" type="number" min="1" max="99">
+              </label>
+              <label>
+                每人次數
+                <input id="perStudent" type="number" min="1" max="20">
+              </label>
+            </div>
+            <label>
+              全任務次數上限
+              <input id="total" type="number" min="1" max="3000">
+            </label>
+            <label class="check">
+              <input id="open" type="checkbox">
+              開放學生任務
+            </label>
+            <button id="save" class="wide" type="button">儲存設定</button>
+            <button id="newTask" class="wide secondary" type="button" style="margin-top: 9px;">建立新任務（重置次數）</button>
+          </section>
+        </div>
+      </div>
+
+      <section id="historyView" class="panel history" hidden>
+        <div class="bar">
+          <h2 style="margin: 0;">出題紀錄</h2>
+          <button id="reload" class="secondary" type="button">重新整理</button>
+        </div>
+        <div id="records"></div>
+      </section>
+    </section>
+  </main>
+  <script>
+/**
+ * 閱讀文本資料庫（來源：教育部《閱讀理解－文章與試題範例》，民國 100 年）
+ * 內含故事體〈白衣少年〉與說明文〈攀岩好身手〉，段落編號與 GAS 後端完全對齊。
+ */
+window.PIRLS_ARTICLES = {
+  white_clad_youth: {
+    id: 'white_clad_youth',
+    genre: '故事體',
+    genreTag: '武俠懸疑故事',
+    title: '白衣少年',
+    author: '原著：林淑玟 ／ 改編：林冬菊、吳燕燕',
+    source: '教育部《閱讀理解－文章與試題範例》p.105–113',
+    readingMinutes: '約 4 分鐘',
+    summary: '寶慶府的悅賓樓二樓來了一位神祕的白衣少年，飛筷接燒雞的絕技轟動全城，沒想到半個月後的深夜，老闆竟揭開了驚人的真相……',
+    paragraphs: [
+      '悅賓樓外，擠滿了看熱鬧的人群，就在靠窗二樓的竹簾後面，隱約可見一位白衣少年坐在那兒。悅賓樓裡，雖然每張桌上都擺滿了菜，卻沒人動筷子，大家全仰著頭，一句話也沒說，注意著二樓的動靜。',
+      '剛剛，悅賓樓的老闆親自端了一隻剛出爐香噴噴的燒雞，小心翼翼的推開二樓包廂的房門送了進去。雖然房門很快又被關上，但是一陣低沈的說話聲卻從門縫裡傳了出來。好奇的店小二躡手躡腳爬上樓，慢慢靠近門邊，耳朵才剛要貼到門上，「碰」的一聲，門被拉開來，老闆的頭上頂著還在冒煙的燒雞，一臉驚慌給推了出來。想不到，店小二就蹲在門口，兩人撞成一堆。他頭上的燒雞立刻越過走廊欄杆，直直往樓下落去。說時遲那時快，房裡飛出兩根筷子，叉住燒雞的翅膀，燒雞一下子飛落一樓門口的櫃臺。「咚！」有了那兩根筷子，燒雞竟然像個踩了高蹺的人一樣的站在櫃臺上，還輕輕的搖晃著。',
+      '這一幕教所有的客人看得目瞪口呆，望著那隻燒雞既驚訝又佩服。而跌成一堆的老闆和店小二更是嚇白了臉，連滾帶爬的從樓上滾到櫃臺前，老闆一把抓住店小二的衣領，發抖著說：「以後千萬……不可以再做這種事！」他吞了吞口水：「他說，只有我能上去，就是由我上去！」',
+      '要不是有老闆抓著，店小二嚇軟的腿恐怕是站不住了，此刻更是連話也答不出來，只有張大嘴巴猛點頭。',
+      '接著老闆對著廚房吆喝：「樓上客人不吃肉！換個石花拌豆腐、雪菜百頁卷、小黃瓜涼粉。」',
+      '然後轉頭對旁觀的客人說：「各位客倌，抱歉讓您受驚。小店準備了幾樣素菜，都是我們大廚的絕活，給各位壓壓驚。」',
+      '說到這兒，他擦擦額頭，接著說：「樓上的客倌說：『飯館怎麼像墓地一樣安靜呢？』所以拜託各位放輕鬆一點，聊聊天說說話吧。」',
+      '老闆這番話，像是按下了開關，大家開始舉起筷子挾菜、小聲說話，又不時斜著眼睛偷瞄櫃臺後面那個嚇得面無血色的店小二。',
+      '幾個時辰後，燒雞事件傳遍了寶慶府的大街小巷。',
+      '包打聽說：「喲！你們沒瞧見，武功高強得很，從二樓把燒雞送到一樓櫃臺上！」',
+      '聽的人配合著露出沒有親自參加的遺憾：「聽說那店小二嚇得尿褲子了！」',
+      '「這麼年輕，就練就這一身的本事。不曉得……他是打哪兒來的？」有人好奇的打聽。',
+      '「我問過……」包打聽轉頭看看四周，壓低聲音：「老闆也不好明說，彆彆扭扭的指了指京城的方向，說了個『皇』字！」',
+      '「大內高手！」有人驚呼起來，又趕忙用手捂住嘴巴：「不曉得他來做什麼？」',
+      '那個「包打聽」還是一臉神祕：「聽說，是為太后娘娘蒐集素食菜單！」',
+      '「嗯！聽說當今聖上和太后不喜歡殺生，不僅自己吃素，也鼓勵大家一起吃素。」',
+      '有人附和起來：「說老實話，吃素有益健康，而且悅賓樓的素菜真好吃，清爽可口。」',
+      '「咱們這麼說好了，明天中午去悅賓樓，他吃什麼素菜，咱們也點什麼素菜！」大家全同意了。',
+      '接下來的幾天，悅賓樓裡鬧哄哄的，有的人是為了看那個白衣少年，有的則是來吃素菜。可惜的是，白衣少年只坐在靠窗竹簾後面，除了老闆，誰也進不了二樓的包廂，見不到他的真面目，但是大家對於素菜卻是讚不絕口。',
+      '半個月後的一個深夜，所有的人都落入沉沉的夢鄉，只有悅賓樓的廚房燈火通明，老闆和白衣少年正在燈下對坐著。',
+      '老闆向少年舉杯：「這半個月有勞你了。」白衣少年面無表情。',
+      '老闆一口飲盡杯中的酒，接著說：「你出現的目的已經達到，可以功成身退了。」',
+      '杯子還未放下，桌子「咚」的一聲被震離了原來的位子。瞬間老闆已飛身到白衣少年身旁，雙掌向他胸前抓去。白衣少年還是面無表情坐著。',
+      '只見老闆抓住白衣少年，扯開他的白袍，露出竹子紮成的骨架，一齊全部塞進灶口，在熊熊的火焰中很快的只剩下一堆灰燼。',
+      '「他回京去了！」當大家打聽白衣少年的下落時，老闆一副不勝惋惜的樣子：「雖然，剛開始把我們嚇壞了，但他不多話，是個好客人！」',
+      '白衣少年沒能繼續坐在窗邊，確實讓大家有些遺憾，但他坐過的那張桌子，卻得事先排上半個月的隊預訂才坐得到。'
+    ],
+    samples: {
+      short_answer_good: {
+        label: '示範：標準訊息提取問答題',
+        question: '悅賓樓老闆聽到樓上客人不吃肉後，立刻對廚房吆喝換哪三道素菜？',
+        studentAnswer: '石花拌豆腐、雪菜百頁卷、小黃瓜涼粉。'
+      },
+      short_answer_draft: {
+        label: '練習修改：偏心得／待修正問答題',
+        question: '你覺得悅賓樓的老闆這樣騙客人對不對？如果你是客人會怎麼想？',
+        studentAnswer: '我覺得不太好，但他的素菜很好吃。'
+      },
+      mc_good: {
+        label: '示範：標準訊息提取選擇題',
+        question: '半個月後的深夜，老闆扯開白衣少年的白袍後，裡面露出什麼東西？',
+        options: {
+          A: '一件金色的鎧甲',
+          B: '竹子紮成的骨架',
+          C: '裝滿素食菜單的包裹',
+          D: '兩根長長的木頭筷子'
+        },
+        studentAnswer: 'B'
+      },
+      mc_draft: {
+        label: '練習修改：題意模糊／待修正選擇題',
+        question: '這個人最後怎麼了？',
+        options: {
+          A: '去吃素了',
+          B: '回京城了',
+          C: '變成灰燼了',
+          D: '去打籃球了'
+        },
+        studentAnswer: 'C'
+      }
+    }
+  },
+
+  rock_climbing: {
+    id: 'rock_climbing',
+    genre: '說明文',
+    genreTag: '運動科普說明',
+    title: '攀岩好身手',
+    author: '改編：劉振中、林冬菊',
+    source: '教育部《閱讀理解－文章與試題範例》p.131–139',
+    readingMinutes: '約 4 分鐘',
+    summary: '阿弟看完電影對攀岩充滿好奇，熊爸一步步介紹人工岩場、確保者、安全吊帶、粉袋、攀岩鞋與初學者入門的「抱石」練習。',
+    paragraphs: [
+      '趁著週末假期，熊爸翻出收藏的 DVD《不可能的任務Ⅲ》和阿弟共享。一開場，阿湯哥攀在大峽谷上的畫面，讓阿弟讚嘆不已。',
+      '「爸，你說那叫什麼？」「攀岩啊！」「看起來好刺激，好像很好玩，真想試試。但是，又擔心一不小心就會摔下來耶！」「你年紀這麼小，又是初學者，當然不會要你現在就去爬難度那麼高的岩壁。攀岩危險性高，但只要遵照安全規則多加注意，這項運動還算是安全。」',
+      '「萬一不小心掉下來怎麼辦？」「有『確保者』啊，他會一直拉著繩子幫忙你。」「原來會有確保者保護我啊！聽起來很刺激卻很安全，真讚！」',
+      '【攀岩場地】熊爸摸摸阿弟的頭，接著告訴阿弟，在臺灣攀岩運動越來越普及。「可是，懸崖峭壁有那麼好找嗎？」熊爸哈哈大笑：「誰說攀岩一定要到懸崖峭壁？那是技術成熟後的挑戰目標啦！通常具有攀岩基礎技術的人會在專用的練習場先磨練攀岩技術。攀岩的練習場也就是所謂的人工岩場，這是由廠商模擬天然岩壁設計製作的巨大設施，大多數比賽都在人工岩場舉行，一來比天然地形更為安全，二來可以避免天候因素影響賽事。」',
+      '「爸，人工岩場是什麼樣子？」「從垂直面到急斜面，再到天花板，往往都是 10 公尺以上的高度。」「10 公尺以上，哇！」阿弟數數手指：「有 3、4 層樓高耶。」「嗯，以前多數的人工岩場只是單純在整片牆壁上釘上各種顏色的人工岩塊，供攀登者攀爬，後來，加上人工設計而有了立體的岩場。」',
+      '【安全裝備】「攀岩需要工具輔助，身上的裝備也不少：最重要的就是安全吊帶。這種圍繞腰間、雙腿的安全裝備能與主繩搭配，確保攀登過程人員的安全，一旦墜落，主繩能立刻懸著攀登者，保護攀登者不至於掉落地面。」',
+      '「主繩的一頭綁著攀登者，那另一頭呢？攀登者要如何保護自己呢？」阿弟接著問。「有『確保者』啊！因此這條關係到性命安全的繩子一定要挑選檢驗合格的產品。另外還有一些安全措施保護攀岩者，如人工岩場上頭有很多『確保點』，能讓攀登者將快扣掛入，而快扣便連著主繩與吊帶，防止意外墜落。」',
+      '「那攀爬的時候呢？還要準備什麼嗎？」「還要有岩盔，若有碎石掉落可以保護頭部。另外，攀岩這項活動很特別，以徒手進行，但會在手上塗抹防滑粉，因此攀岩者腰邊都會掛著粉袋，幾分鐘便伸手進去抓一下。不過，有些攀岩者會穿拖鞋攀岩，並不適當，設計良好的攀岩鞋能幫助攀岩，也能保護雙腳。」',
+      '「攀岩鞋和我們平常穿的球鞋不同嗎？」「攀岩鞋是專門為攀岩運動設計製作的鞋子，一般用輕便、柔軟、粘貼性強的橡膠為底，以方便攀岩運動員比賽時在岩壁上更佳的使用蹬、踏等技術動作；用橡膠包裹的前端，方便攀岩者可以在岩壁上用腳趾做出『抓』的動作，所以攀岩愛好者選擇攀岩鞋時，雖然一定以舒適為主，但往往為了可以更方便在岩壁上用力，而選擇可以緊緊包覆足部的鞋子，甚至選擇比自己平常尺碼稍小一點的尺寸。」',
+      '「那我可以買一雙攀岩鞋嗎？」「如果你確定想學，這些裝備雖然不便宜，但必要的裝備爸爸一定會準備，因為安全才是最重要的。不過，雖然有了以上這些裝備，像你這樣的初學者一開始還得先從『抱石』入門。離地 2、3 公尺高度的抱石牆，簡單來說就是人工岩場的迷你版。以『抱石』練習時，不需要任何裝備，手腳並用，一落腳便是地面，降低初學者的恐懼感，才能勇敢精準的做出教練指導的動作。等不需繩索的抱石練習一段時間後，便能晉級到人工岩場囉！」',
+      '【怎樣穿戴安全吊帶】1. 先選擇適合的尺寸；2. 把吊帶整齊的攤開；3. 雙腳分別踏入腰帶中；4. 拉到腰部；5. 拉緊後記得反扣；6. 兩邊拉緊確認鬆緊度；7. 確認大腿吊帶的鬆緊度；8. 著裝完成。',
+      '阿弟聽完一臉興奮：「爸，我好想學喔，帶我去試試吧！」「當然好啊！改天我們一起去，看看阿弟以後會不會……」「變成阿湯哥！」阿弟開心的大喊搶話。'
+    ],
+    samples: {
+      short_answer_good: {
+        label: '示範：標準訊息提取問答題',
+        question: '文章提到，攀岩者腰邊都會掛著粉袋，幾分鐘便伸手進去抓一下，這是為了做什麼？',
+        studentAnswer: '在手上塗抹防滑粉。'
+      },
+      short_answer_draft: {
+        label: '練習修改：偏文外想像／待修正問答題',
+        question: '你喜歡攀岩嗎？長大以後想去哪一座山挑戰？',
+        studentAnswer: '我喜歡，想去玉山。'
+      },
+      mc_good: {
+        label: '示範：標準訊息提取選擇題',
+        question: '根據文章說明，大多數攀岩比賽都在「人工岩場」舉行，原因包含下列哪一項？',
+        options: {
+          A: '人工岩場離地只有 2 到 3 公尺高',
+          B: '可以避免天候因素影響賽事',
+          C: '選手可以穿著拖鞋輕鬆攀爬',
+          D: '不需要使用任何安全吊帶與主繩'
+        },
+        studentAnswer: 'B'
+      },
+      mc_draft: {
+        label: '練習修改：選項有瑕疵／待修正選擇題',
+        question: '攀岩的時候需要什麼？',
+        options: {
+          A: '安全吊帶',
+          B: '岩盔',
+          C: '粉袋',
+          D: '以上都對但書本裡沒講'
+        },
+        studentAnswer: 'A'
+      }
+    }
+  }
+};
+
+  </script>
+  <script>
+/**
+ * 學習代理人 — 前端主程式（GitHub Pages 靜態前端 <---> GAS Web App 後端代理）
+ * 全站 DOM 操作採用 textContent 與 document.createElement（零 XSS 風險）。
+ */
+(function () {
+  'use strict';
+
+  const GAS_URL = (window.APP_CONFIG && window.APP_CONFIG.DEFAULT_GAS_URL) || '';
+  const ARTICLES = window.PIRLS_ARTICLES || {};
+  const PASS_SESSION_KEY = 'learning_agent_teacher_pass';
+
+  const $ = (id) => document.getElementById(id);
+  const show = (id, on) => { $(id).hidden = !on; };
+
+  let mode = 'student';
+  let teacherReady = false;
+  let teacherPasscode = '';
+  let student = null;
+  let busy = false;
+  let config = null;
+
+  const teacherFields = [
+    'title', 'text', 'trialPrompt', 'guidePrompt', 'otherPrompt',
+    'model', 'classes', 'maxSeat', 'perStudent', 'total'
+  ];
+
+  /* ========================= GAS 通訊層 ========================= */
+  function rpcCall(fnName, args) {
+    return new Promise((resolve, reject) => {
+      const runner = google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler((err) => reject(new Error((err && err.message) ? err.message : String(err))));
+      runner[fnName].apply(runner, args);
+    });
+  }
+
+  async function api(action, payload) {
+    const p = payload || {};
+    switch (action) {
+      case 'studentInfo': return rpcCall('rpcStudentInfo', []);
+      case 'studentStart': return rpcCall('rpcStudentStart', [p.classroom, p.seat]);
+      case 'studentReview': return rpcCall('rpcStudentReview', [p]);
+      case 'teacherGet': return rpcCall('rpcTeacherGet', [p.passcode]);
+      case 'teacherSave': return rpcCall('rpcTeacherSave', [p.passcode, p.body]);
+      case 'teacherHistory': return rpcCall('rpcTeacherHistory', [p.passcode]);
+      default: throw new Error('?????????' + action);
+    }
+  }
+
+  /* ========================= 狀態訊息與視圖切換 ========================= */
+  function msg(text, ok) {
+    const el = $('message');
+    el.textContent = text || '';
+    el.className = 'message' + (ok ? ' ok' : '');
+    show('message', Boolean(text));
+    if (text) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function fail(err) {
+    msg((err && err.message) ? err.message : String(err), false);
+  }
+
+  function render() {
+    show('studentEntry', mode === 'student' && !student);
+    show('studentWork', mode === 'student' && Boolean(student));
+    show('teacherLogin', mode === 'teacher' && !teacherReady);
+    show('teacherWork', mode === 'teacher' && teacherReady);
+    $('modeButton').textContent = mode === 'student' ? '教師端' : '學生端';
+  }
+
+  /* ========================= 學生端流程 ========================= */
+  async function checkOpen() {
+    $('start').disabled = true;
+    $('taskStatus').textContent = '載入中…';
+    try {
+      const d = await api('studentInfo');
+      $('start').disabled = !d.open;
+      $('taskStatus').textContent = d.open
+        ? ('目前任務：' + (d.title || '開放中'))
+        : (d.hasKey ? '任務尚未開放' : '老師尚未設定 Gemini API Key');
+    } catch (e) {
+      $('taskStatus').textContent = '目前無法連線至 GAS 後端';
+    }
+  }
+
+  $('modeButton').addEventListener('click', () => {
+    if (busy) return;
+    mode = mode === 'student' ? 'teacher' : 'student';
+    msg();
+    render();
+    if (mode === 'student') {
+      checkOpen();
+    } else {
+      const saved = sessionStorage.getItem(PASS_SESSION_KEY) || '';
+      if (saved && !teacherReady) {
+        teacherPasscode = saved;
+        $('teacherPassInput').value = saved;
+        enterTeacher(saved);
+      } else if (!teacherReady) {
+        $('teacherPassInput').focus();
+      }
+    }
+  });
+
+  $('entryForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg();
+    $('start').disabled = true;
+    try {
+      student = await api('studentStart', {
+        classroom: $('classroom').value.trim(),
+        seat: $('seat').value.trim()
+      });
+      $('identity').textContent = student.classroom + ' 班・' + student.seat + ' 號';
+      $('textTitle').textContent = student.title;
+      $('article').textContent = student.text;
+      $('remaining').textContent = '剩餘 ' + student.remaining + ' 次';
+      $('send').disabled = student.remaining === 0;
+      render();
+    } catch (err) {
+      fail(err);
+    } finally {
+      $('start').disabled = false;
+    }
+  });
+
+  $('exit').addEventListener('click', () => {
+    if (busy) return;
+    student = null;
+    $('reviewForm').reset();
+    show('choiceLabel', false);
+    $('choices').required = false;
+    show('feedback', false);
+    $('remaining').textContent = '';
+    $('send').disabled = false;
+    msg();
+    render();
+    checkOpen();
+  });
+
+  $('type').addEventListener('change', () => {
+    const needChoices = $('type').value !== '問答題';
+    show('choiceLabel', needChoices);
+    $('choices').required = needChoices;
+  });
+
+  $('reviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy || !student) return;
+    msg();
+    busy = true;
+    $('send').disabled = true;
+    $('send').textContent = 'AI 試答及引導中…';
+    show('feedback', false);
+
+    try {
+      const d = await api('studentReview', {
+        classroom: student.classroom,
+        seat: student.seat,
+        rev: student.rev,
+        type: $('type').value,
+        level: $('level').value,
+        question: $('question').value,
+        choices: $('type').value === '問答題' ? '' : $('choices').value,
+        expected: $('expected').value
+      });
+
+      const mapping = {
+        rAnswer: 'answer',
+        rEvidence: 'evidence',
+        rVerdict: 'verdict',
+        rStrengths: 'strengths',
+        rGuidance: 'guidance'
+      };
+      Object.keys(mapping).forEach((domId) => {
+        $(domId).textContent = (d.result && d.result[mapping[domId]]) || '';
+      });
+
+      $('remaining').textContent = '剩餘 ' + d.remaining + ' 次';
+      show('feedback', true);
+      $('feedback').scrollIntoView({ behavior: 'smooth' });
+      $('send').disabled = d.remaining === 0;
+    } catch (err) {
+      fail(err);
+      $('send').disabled = false;
+    } finally {
+      $('send').textContent = '請 AI 試答及引導';
+      busy = false;
+    }
+  });
+
+  $('revise').addEventListener('click', () => {
+    $('questionPanel').scrollIntoView({ behavior: 'smooth' });
+    $('question').focus();
+  });
+
+  /* ========================= 教師端流程 ========================= */
+  function fillTeacherConfig(d) {
+    config = d.config || {};
+    teacherFields.forEach((k) => {
+      $(k).value = config[k] !== undefined && config[k] !== null ? config[k] : '';
+    });
+    $('open').checked = Boolean(config.open);
+    $('keyStatus').textContent = d.hasKey ? '已儲存金鑰（留空保留）' : '尚未設定金鑰';
+    $('apiKey').value = '';
+    $('clearKey').checked = false;
+    if (d.sheetUrl) {
+      $('sheetLink').href = d.sheetUrl;
+      show('sheetLink', true);
+    } else {
+      show('sheetLink', false);
+    }
+  }
+
+  async function enterTeacher(pass) {
+    msg();
+    teacherReady = false;
+    render();
+    $('login').disabled = true;
+    $('login').textContent = '驗證並載入中…';
+    try {
+      const d = await api('teacherGet', { passcode: pass });
+      teacherPasscode = pass;
+      sessionStorage.setItem(PASS_SESSION_KEY, pass);
+      fillTeacherConfig(d);
+      teacherReady = true;
+      show('configView', true);
+      show('historyView', false);
+      render();
+    } catch (err) {
+      sessionStorage.removeItem(PASS_SESSION_KEY);
+      teacherPasscode = '';
+      fail(err);
+    } finally {
+      $('login').disabled = false;
+      $('login').textContent = '進入教師端';
+    }
+  }
+
+  $('teacherLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pass = $('teacherPassInput').value.trim();
+    if (!pass) return;
+    enterTeacher(pass);
+  });
+
+  $('logout').addEventListener('click', () => {
+    teacherReady = false;
+    config = null;
+    mode = 'student';
+    msg();
+    render();
+    checkOpen();
+  });
+
+  $('configTab').addEventListener('click', () => {
+    show('configView', true);
+    show('historyView', false);
+    msg();
+  });
+
+  function applyPresetArticle(articleKey) {
+    const art = ARTICLES[articleKey];
+    if (!art) return;
+    $('title').value = art.title + '（' + art.genre + '）';
+    $('text').value = art.paragraphs
+      .map((p, idx) => '【第 ' + (idx + 1) + ' 段】' + p)
+      .join('\n\n');
+    msg('已套用〈' + art.title + '〉文本，請記得按右下角「儲存設定」生效。', true);
+  }
+
+  $('presetStoryBtn').addEventListener('click', () => applyPresetArticle('white_clad_youth'));
+  $('presetInfoBtn').addEventListener('click', () => applyPresetArticle('rock_climbing'));
+
+  async function saveTeacherConfig(newTask) {
+    if (newTask && !window.confirm('確定建立新任務並重置次數嗎？原紀錄仍保留於試算表。')) {
+      return;
+    }
+    msg();
+    $('save').disabled = true;
+    $('newTask').disabled = true;
+    try {
+      const body = {
+        newTask: Boolean(newTask),
+        open: $('open').checked,
+        clearKey: $('clearKey').checked,
+        apiKey: $('apiKey').value
+      };
+      teacherFields.forEach((k) => {
+        body[k] = $(k).value;
+      });
+      const d = await api('teacherSave', { passcode: teacherPasscode, body: body });
+      fillTeacherConfig(d);
+      msg(newTask ? '已建立新任務並重置次數。' : '設定已儲存。', true);
+    } catch (err) {
+      fail(err);
+    } finally {
+      $('save').disabled = false;
+      $('newTask').disabled = false;
+    }
+  }
+
+  $('save').addEventListener('click', () => saveTeacherConfig(false));
+  $('newTask').addEventListener('click', () => saveTeacherConfig(true));
+
+  $('clearKey').addEventListener('change', () => {
+    if ($('clearKey').checked) {
+      $('open').checked = false;
+      $('apiKey').value = '';
+    }
+  });
+
+  async function loadHistory() {
+    show('configView', false);
+    show('historyView', true);
+    msg();
+    const container = $('records');
+    container.textContent = '載入中…';
+    try {
+      const d = await api('teacherHistory', { passcode: teacherPasscode });
+      container.replaceChildren();
+      if (!d.rows || !d.rows.length) {
+        container.textContent = '尚無出題紀錄';
+        return;
+      }
+      d.rows.forEach((r) => {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = r[2] + ' 班 ' + r[3] + ' 號｜' + r[7] + '｜' + (r[15] || '');
+        details.appendChild(summary);
+        for (let i = 0; i < r.length; i++) {
+          if (i === 2 || i === 3 || i === 15) continue;
+          const p = document.createElement('p');
+          p.textContent = (d.headers[i] || '') + '：' + r[i];
+          details.appendChild(p);
+        }
+        container.appendChild(details);
+      });
+    } catch (err) {
+      container.textContent = '';
+      fail(err);
+    }
+  }
+
+  $('historyTab').addEventListener('click', loadHistory);
+  $('reload').addEventListener('click', loadHistory);
+
+  /* ========================= 啟動 ========================= */
+  render();
+  checkOpen();
+})();
+
+  </script>
+</body>
+</html>

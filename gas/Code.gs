@@ -88,21 +88,36 @@ const RECORD_HEADERS = [
   'AI 試答', '文本線索', '一致性檢核', '優點', '修改建議', '摘要判定'
 ];
 
-/* ========================= HTTP 入口（GitHub Pages 跨域串接） ========================= */
+/* ========================= HTTP 入口（雙入口：GAS 網頁 + GitHub Pages API） ========================= */
 
-function doGet() {
-  const cfg = loadConfig_();
-  const props = PropertiesService.getScriptProperties();
-  return jsonResponse_({
-    ok: true,
-    service: '學習代理人 GAS 後端',
-    open: Boolean(cfg.open),
-    title: cfg.title,
-    hasKey: Boolean((props.getProperty(PROP_API_KEY) || '').trim()),
-    hasTeacherPass: Boolean((props.getProperty(PROP_TEACHER_PASS) || '').trim()),
-    model: cfg.model || DEFAULT_CONFIG.model
-  });
+function doGet(e) {
+  if (e && e.parameter && e.parameter.api === '1') {
+    const cfg = loadConfig_();
+    const props = PropertiesService.getScriptProperties();
+    return jsonResponse_({
+      ok: true,
+      service: '學習代理人 GAS 後端',
+      open: Boolean(cfg.open),
+      title: cfg.title,
+      hasKey: Boolean((props.getProperty(PROP_API_KEY) || '').trim()),
+      hasTeacherPass: Boolean((props.getProperty(PROP_TEACHER_PASS) || '').trim()),
+      model: cfg.model || DEFAULT_CONFIG.model
+    });
+  }
+
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('學習代理人')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
+
+/* ---------- 供 GAS 內建網頁 (google.script.run) 呼叫之公開函式 ---------- */
+function rpcStudentInfo() { return studentInfo_(); }
+function rpcStudentStart(classroom, seat) { return studentStart_(classroom, seat); }
+function rpcStudentReview(payload) { return studentReview_(payload || {}); }
+function rpcTeacherGet(passcode) { verifyTeacherPass_(passcode); return teacherGet_(); }
+function rpcTeacherSave(passcode, body) { verifyTeacherPass_(passcode); return teacherSave_(body || {}); }
+function rpcTeacherHistory(passcode) { verifyTeacherPass_(passcode); return teacherHistory_(); }
 
 function doPost(e) {
   try {
