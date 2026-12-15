@@ -25,7 +25,7 @@ const PROP_API_KEY = 'GEMINI_API_KEY';
 const PROP_TEACHER_PASS = 'TEACHER_PASSCODE';
 const PROP_USAGE_KEY = 'TASK_USAGE_JSON';
 
-const FALLBACK_MODELS = ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash'];
 
 const DEFAULT_ARTICLE_TEXT = [
   '【第 1 段】悅賓樓外，擠滿了看熱鬧的人群，就在靠窗二樓的竹簾後面，隱約可見一位白衣少年坐在那兒。悅賓樓裡，雖然每張桌上都擺滿了菜，卻沒人動筷子，大家全仰著頭，一句話也沒說，注意著二樓的動靜。',
@@ -75,7 +75,7 @@ const DEFAULT_CONFIG = {
     '3. 修改建議（蘇格拉底式引導）：絕對不要直接給出標準答案，也絕對不要直接幫學生寫好「修改後的完整題目或選項」！請透過 1～3 個溫和、具體的反問句，引導學生自己檢查是否符合指定的 PIRLS 閱讀層次（特別是「直接提取訊息」是否能直接從文中找到明確句子）、題幹是否清楚、選項誘答是否合理，讓學生能自己動手修改題目。'
   ].join('\n'),
   otherPrompt: '一律使用台灣繁體中文，語氣親切鼓勵，用詞適合國小五、六年級學生閱讀，回覆簡潔清楚。',
-  model: 'gemini-3.5-flash',
+  model: 'gemini-3.5-flash-lite',
   classes: '501,502,503,601,602',
   maxSeat: 40,
   perStudent: 8,
